@@ -2,8 +2,6 @@
 
 ## 3.56.3
 
-### Patch Changes
-
 - c83b404: Fix decimal input crash in OpenAI Compatible price fields (#8129)
 - 96b4818: fix: build complete handlers when upadting the api config
 - adb3759: Fixed missing provider from list
@@ -11,23 +9,14 @@
 - 5d94bbc: Fixed Favorite Icon / Star from getting clipped in the task history view
 
 ## [3.56.0]
-
-### Added
-
 - **CLI authentication:** Added Vercel AI Gateway and Cline API key provider support for headless CI/automation workflows
 - **New model:** Added Kimi-K2.5 model to Moonshot provider (262K context, image support, prompt caching)
 - **Prompt variant:** Added Trinity Large prompt variant for improved tool-calling support
 - **OpenTelemetry:** Added support for custom headers on metrics and logs endpoints
 - **Social links:** Added community icons (X, Discord, GitHub, Reddit, LinkedIn) to the What's New modal
-
-### Fixed
-
 - **LiteLLM:** Fixed thinking configuration not appearing for reasoning-capable models
 - **OpenTelemetry:** Fixed endpoint path handling (no longer incorrectly appends `/v1/logs` or `/v1/metrics`) and ensured logs are sent regardless of VSCode telemetry settings
 - **CLI auth:** Fixed `cline auth` displaying incorrect provider information after configuration
-
-### Changed
-
 - **Hooks:** Hook scripts now run from the workspace repository root instead of filesystem root
 - **Default settings:** Enabled multi-root workspaces, parallel tool calling, and skills by default; disabled strict plan mode by default
 - **Settings UI:** Refreshed feature settings section with collapsible design
@@ -39,78 +28,42 @@
 - Add MCP prompts support - prompts from connected MCP servers now appear in slash command autocomplete as `/mcp:<server>:<prompt>`
 
 ## [3.54.0]
-
-### Added
-
 - Native tool calls support for Ollama provider
 - Sonnet 4.5 is now the default Amazon Bedrock model id
-
-### Fixed
-
 - Prevent infinite retry loops when replace_in_file fails repeatedly. The system now detects repeated failures and provides better guidance to break out of retry cycles.
 - Skip diff error UI handling during streaming to prevent flickering. Error handling is deferred until streaming completes.
 - Strip notebook cell outputs when extracting text content from Jupyter notebooks, significantly reducing context size sent to the LLM.
 - Throttle diff view updates during streaming to reduce UI flickering and improve performance.
-
-### Changed
-
 - Removed Mistral's Devstral-2512 free from the free models list
 - Removed deprecated zai-glm-4.6 model from Cerebras provider
 
 ## [3.53.1]
-
-### Fixed
-
 - Bug in responses API
 
 ## [3.53.0]
-
-### Fixed
-
 - Removed grok model from free tier
 
 ## [3.52.0]
-
-### Added
-
 - Users with ChatGPT Plus or Pro subscriptions can now use GPT-5 models directly through Cline without needing an API key. Authentication is handled via OAuth through OpenAI's authentication system.
 - Grok models are now moving out of free tier and into paid plans.
 - Introduces comprehensive Jupyter Notebook support for Cline, enabling AI-assisted editing of `.ipynb` files with full cell-level context awareness.
-
-### Fixed
-
 - Bugs in DiffViewProvider for file editing
 - Ollama's recommended models to use correct identifiers
 
 ## [3.51.0]
-
-### Added
-
 - Adding OpenAI gpt-5.2-codex model to the model picker
 
 ## [3.50.0]
-
-### Added
-
 - Add gpt-5.2-codex OpenAI model support
 - Add create-pull-request skill
-
-### Fixed
-
 - Fix the selection of remotely configured providers
 - Fix act_mode_respond to prevent consecutive calls
 - Fix invalid tool call IDs when switching between model formats
 
 ## [3.49.1]
-
-### Added
-
 - Add telemetry to track usage of skills feature
 - Add version headers to Cline backend requests
 - Phase in Responses API usage instead of defaulting for every supported model
-
-### Fixed
-
 - Fix workflow slash command search to be case-insensitive
 - Fix model display in ModelPickerModal when using LiteLLM
 - Fix LiteLLM model fetching with default base URL
@@ -125,30 +78,18 @@
 - Auto-sync remote MCP servers from remote config to local settings
 
 ## [3.48.0]
-
-### Added
-
 - Add Skills system for reusable, on-demand agent instructions
 - Add new websearch tooling in Cline provider
 - Add zai-glm-4.7 to Cerebras model list
 - Add model refresh and improve reasoning support for Vercel AI Gateway
-
-### Fixed
-
 - Revert #8341 due to regressions in diff view/document truncation (see #8423, #8429)
 - Fixed extension crash when using context menu selector
 
 ## [3.47.0]
-
-### Added
-
 - Added experimental support for Background Edits (allows editing files in background without opening the diff view)
 - Updated free model to MiniMax M2.1 (replacing MiniMax M2)
 - Added support for Azure based identity authentication in OpenAI Compatible provider and Azure OpenAI
 - Add `supportsReasoning` property to Baseten models
-
-### Fixed
-
 - Prevent expired token usage in authenticated requests
 - Exclude binary files without extensions from diffs
 - Preserve file endings and trailing newlines
@@ -159,35 +100,20 @@
 - Disable native tool calling for Deepseek 3.2 speciale
 - Show notification instead of opening sidebar on update
 - Fix Baseten model selector
-
-### Refactored
-
 - Modify prompts for parallel tool usage in Claude and Gemini 3 models
 
 ## [3.46.1]
-
-### Fixed
-
 - Remove GLM 4.6 from free models
 
 ## [3.46.0]
-
-### Added
-
 - Added GLM 4.7 model
 - Enhanced background terminal execution with command tracking, log file output, zombie process prevention (10-minute timeout), and clickable log paths in UI
 - Apply Patch tool for GPT-5+ models (replacing current diff edit tools)
-
-### Fixed
-
 - Duplicate error messages during streaming for Diff Edit tool when Parallel Tool Calling is not enabled
 - Banner carousel styling and dismiss functionality
 - Typos in Gemini system prompt overrides
 - Model picker favorites ordering, star toggle, and keyboard navigation for OpenRouter and Vercel AI Gateway providers
 - Fetch remote config values from the cache
-
-### Refactored
-
 - Anthropic handler to use metadata for reasoning support
 - Bedrock provider to use metadata for reasoning support
 
@@ -218,21 +144,12 @@
 - Updating minor version to show a proper banner for the release
 
 ## [3.43.1]
-
-### Patch Changes
-
 - Fix GLM-4.6 Model reference id
 
 ## [3.43.0]
-
-### Added
-
 - GLM-4.6
 - kat-coder-pro
 - Add parsing of env variable patterns to the mcpconfig.json
-
-### Fixed
-
 - TLS Proxy support issues for VSCode
 - Add supportsReasoning flag to OpenAI reasoning models
 - Fix thinking not available for some models in the OpenAI provider
@@ -240,28 +157,16 @@
 - Extract OpenRouter model filtering into reusable utility and use it in different model pickers
 - Fix a11y for auto approve checkbox
 - Improve ModelPickerModal provider list layout
-
-### Refactored
-
 - Migrate WhatsNewModal to new shared dialogue component
 
 ## [3.42.0]
-
-### Added
-
 - Expose `getAvailableSlashCommands` rpc endpoint to UI clients
 - Made slash command menu and context menu accessible and screenreader-friendly
 - Made expanding/collapsing UI components accessible
-
-### Fixed
-
 - Devstral OpenRouter model ID and routing issues
 - Incorrect pricing display for Devstral model in the extension
 
 ## [3.41.0]
-
-### Added
-
 - OpenAI GPT-5.2
 - Devstral-2512 (formerly stealth model "Microwave")
 - Improvements to chat modal model picker
@@ -270,16 +175,10 @@
 - Responses API support for Codex models in OpenAI provider (requires native tool calling)
 - Xmas Special Santa Cline
 - Welcome screen UI enhancements
-
-### Fixed
-
 - Initial checkpoint commit now non-blocking for improved responsiveness in large repositories
 - Gemini Vertex models erroring when thinking parameters are not supported
 - Restrictive file permissions for secrets.json
 - Ollama streaming requests not aborting when task is cancelled
-
-### Refactored
-
 - OpenAI provider to centralize temperature configuration and include missing GPT-5 model settings
 - OpenAI native handler to use metadata for model capabilities
 - Vertex provider to use metadata for model capabilities
@@ -339,20 +238,11 @@
 - Add Claude Opus 4.5
 
 ## [3.38.1]
-
-### Fixed
-
 - Fixed handling of 'signature' field in sanitizeAnthropicContentBlock to properly preserve it when thinking is enabled, as required by Anthropic's API.
 
 ## [3.38.0]
-
-### Added
-
 - Gemini 3 Pro Preview model
 - AquaVoice Avalon model for voice-to-text dictation
-
-### Fixed
-
 - Automatic context truncation when AWS Bedrock token usage rate limits are exceeded
 - Removed new_task tool from system prompts, updated slash command prompts, and added helper function for native tool calling validation
 
@@ -363,9 +253,6 @@
 - feat(models): Add free minimax/mimax-m2 model to the model picker
 
 ## [3.37.0]
-
-### Added
-
 - GPT-5.1 with model-specific prompting: tailored system prompts, tool usage, focus chain, and deep-planning optimizations
 - Nous Research provider with Hermes 4 model family and custom system prompts
 - Switched to Aqua Voice's Avalon model in speech to text transcription
@@ -373,9 +260,6 @@
 - Model-family breakouts for deep-planning prompting, laying groundwork for enhanced slash commands
 - Expanded HTTP proxy support throughout the codebase
 - Improved focus chain prompting for frontier models (Anthropic, OpenAI, Gemini, xAI)
-
-### Fixed
-
 - Duplicate tool results prevention through existence checking
 - XML entity escaping in model content processor
 - Commit message generation in command palette
